@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 from pydantic import PostgresDsn
-from pydantic_settings import BaseSettings
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Runconfig(BaseModel):
@@ -21,6 +21,13 @@ class DatabaseConfig(BaseModel):
 
 
 class Settings(BaseSettings):
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        case_sensitive=False,
+        env_nested_delimiter="__",
+        env_prefix="APP_CONFIG__",
+    )
     run: Runconfig = Runconfig()
     api: APIPrefix = APIPrefix()
     db: DatabaseConfig
